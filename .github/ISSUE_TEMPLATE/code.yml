@@ -1,0 +1,46 @@
+name: 🐛 Code issue / feature request
+description: A bug, or a proposed change, in one of the LBF code repositories.
+labels: ["type:code"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing! This template is for **code**.
+        For feedback on website *prose*, use the comment box at the bottom of the page instead.
+  - type: dropdown
+    id: repo
+    attributes:
+      label: Which repository / package?
+      options:
+        - eic
+        - hap
+        - ricord
+        - campion
+        - cimeli
+        - scribe
+        - deb2
+        - deb2Carbonate
+        - finScribe
+        - cronaca
+        - lanterna
+        - luca-bot
+        - deb2lbf
+        - other / not sure
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's the issue or proposal?
+      description: For a bug, what happens now? For a proposal, what should change and why?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce (bugs only)
+      description: Minimal steps, plus what you expected to happen instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit (if known)

@@ -1,0 +1,37 @@
+name: ✍️ New story / content proposal
+description: Propose a new story, essay, or page for relationsfoundation.org.
+labels: ["type:prose"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this to propose **new** writing for the website.
+        To suggest an edit to an **existing** page, use the comment box at the bottom of that page instead — it routes through our editorial review.
+  - type: input
+    id: title
+    attributes:
+      label: Working title
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What's the piece about?
+      description: A paragraph or two on the idea and why it fits the Foundation's themes.
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Where might it live?
+      options:
+        - stories
+        - perspectives
+        - usecases
+        - concepts
+        - not sure
+  - type: textarea
+    id: draft
+    attributes:
+      label: Draft or outline (optional)
+      description: Paste what you have, or leave blank to discuss the idea first.

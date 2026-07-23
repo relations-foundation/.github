@@ -1,0 +1,60 @@
+# How we work
+
+A short guide to the development workflow across `relations-foundation` repos.
+It's written for a small team (currently one person building deliberately) with
+the scaffolding already in place for collaborators.
+
+## The four surfaces
+
+Each holds exactly one kind of thing — no duplicated status.
+
+| Surface | Holds | Use it for |
+|---------|-------|------------|
+| **Design docs** (`deb2lbf/plans/`, roadmaps) | the *why* and deep plans | thinking through a design before it's actionable |
+| **Issues** | discrete units of work | anything a contributor can pick up |
+| **Project board** (org-level) | a *view* over issues | seeing status across repos at a glance |
+| **Page comments** (site → Discussions) | reader feedback on prose | suggesting edits to a published page |
+
+When a design-doc idea becomes actionable, it's **promoted to an issue**. The
+board then reflects that issue automatically — status lives on the issue, once.
+
+## The change loop
+
+Every code change follows the same path, even for a solo maintainer — it keeps
+`master` always releasable and gives review a place to happen.
+
+1. **Start from an issue** (create one if it doesn't exist).
+2. **Branch off `master`** — name it for the work:
+   `feat/…`, `fix/…`, `docs/…`, `chore/…` (e.g. `fix/eic-inflation-rounding`).
+3. **Commit** small, well-described changes. Reference the issue: `Closes #NN`.
+4. **Open a pull request** into `master`. Fill in the checklist.
+5. **Review** — a reviewer (or you) reads the diff. CI must be green.
+6. **Merge** — use a **merge commit** to keep PR history legible.
+   *(GitHub blocks approving your own PR; just click "Merge pull request".)*
+7. **Clean up** — `git switch master && git pull --prune`, delete the branch.
+
+Never commit directly to `master`.
+
+## Two kinds of contribution
+
+- **Code** — the R packages, the Swift app, the services. File a *code issue*,
+  then follow the loop above. Each repo documents its own dev setup (for R
+  packages, `devtools::load_all()` — see the repo's `CONTRIBUTING.md`).
+- **Prose** — the writing on relationsfoundation.org. To suggest edits to an
+  **existing** page, use the comment box at the bottom of that page; it opens a
+  discussion the maintainers review and can turn into a page update. To propose
+  a **new** story or essay, open a *new-story* issue.
+
+## Continuous integration
+
+Pull requests run the mechanical half of our end-of-session checks
+automatically (`deb2lbf/tools/check-all.R` plus the package test suites). A red
+check blocks merge. The judgment half — updating status tables, roadmap, and
+version floors — is on the PR checklist.
+
+## Releases
+
+Packages use semantic versioning (`MAJOR.MINOR.PATCH`). When a package's public
+API changes, its `Version:` is bumped and every downstream sibling's version
+floor is updated in the same change. Releases are cut as Git tags with generated
+notes once a set of changes is ready.

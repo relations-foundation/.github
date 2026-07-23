@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Feedback on a website page
+    url: https://relationsfoundation.org
+    about: To suggest an edit to an existing page, use the comment box at the bottom of that page — it opens a discussion the maintainers review. No GitHub issue needed.
+  - name: 📧 Email the maintainer
+    url: mailto:andrew@thevisualconnection.com
+    about: For anything that isn't a code issue or a new-story proposal.
