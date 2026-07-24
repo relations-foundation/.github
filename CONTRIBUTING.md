@@ -2,8 +2,7 @@
 
 Thanks for your interest in contributing. This organization hosts the **Lifetime
 Bookkeeping Framework (LBF)** — its R packages, a Swift app, supporting
-services. Contributions come in two flavors, **code** and **prose**, and they
-enter through slightly different doors.
+services.
 
 ## Before you start
 
