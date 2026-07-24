@@ -35,6 +35,21 @@ Every code change follows the same path, even for a solo maintainer — it keeps
 
 Never commit directly to `master`.
 
+## Referencing files and docs
+
+When an issue or PR points at a source file or design doc, write it as a
+**clickable link**, not bare inline code, so readers can jump straight to it:
+
+```
+[`plans/collaboration-workflow.md`](https://github.com/relations-foundation/deb2lbf/blob/master/plans/collaboration-workflow.md)
+```
+
+- Files in `deb2lbf` link to the org repo; files in a package (`finScribe`,
+  `scribe`, …) link to that repo. GitHub transfers preserve redirects, so a
+  link keeps working after a repo moves into the org.
+- Link to `master` for the living file; put a commit SHA in the URL instead of
+  `master` to pin an exact version.
+
 ## Two kinds of contribution
 
 - **Code** — the R packages, the Swift app, the services. File a *code issue*,
