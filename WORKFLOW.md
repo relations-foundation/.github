@@ -71,5 +71,12 @@ version floors — is on the PR checklist.
 
 Packages use semantic versioning (`MAJOR.MINOR.PATCH`). When a package's public
 API changes, its `Version:` is bumped and every downstream sibling's version
-floor is updated in the same change. Releases are cut as Git tags with generated
-notes once a set of changes is ready.
+floor is updated in the same change, in the same commit/PR as the tag below.
+
+Tag the bump commit `vX.Y.Z` (matching `DESCRIPTION`'s `Version:` exactly) and
+push the tag. For a real bump with a meaningful diff since the last tag, cut a
+GitHub Release with generated notes: `gh release create vX.Y.Z --generate-notes`.
+A brand-new package joining the org gets a plain tag at its current version
+first (no prior tag to diff against, so generated notes wouldn't be
+meaningful) — its *next* bump is the first real Release. Full rationale:
+`deb2lbf/plans/collaboration-workflow.md` § Releases.
