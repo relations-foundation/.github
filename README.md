@@ -24,4 +24,4 @@ its own.
   `.github` repo apply to the org's *public* repositories. Repos that carry
   their own copy of a file always override the default. Whether these defaults
   should also cover the currently-*private* LBF repos is an open decision — see
-  `deb2lbf/plans/collaboration-workflow.md`.
+  `deb2lbf/plans/archive/collaboration-workflow.md`.

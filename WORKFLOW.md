@@ -41,7 +41,7 @@ When an issue or PR points at a source file or design doc, write it as a
 **clickable link**, not bare inline code, so readers can jump straight to it:
 
 ```
-[`plans/collaboration-workflow.md`](https://github.com/relations-foundation/deb2lbf/blob/master/plans/collaboration-workflow.md)
+[`plans/archive/collaboration-workflow.md`](https://github.com/relations-foundation/deb2lbf/blob/master/plans/archive/collaboration-workflow.md)
 ```
 
 - Files in `deb2lbf` link to the org repo; files in a package (`finScribe`,
@@ -79,4 +79,4 @@ GitHub Release with generated notes: `gh release create vX.Y.Z --generate-notes`
 A brand-new package joining the org gets a plain tag at its current version
 first (no prior tag to diff against, so generated notes wouldn't be
 meaningful) — its *next* bump is the first real Release. Full rationale:
-`deb2lbf/plans/collaboration-workflow.md` § Releases.
+`deb2lbf/plans/archive/collaboration-workflow.md` § Releases.
