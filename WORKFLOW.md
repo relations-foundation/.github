@@ -35,6 +35,22 @@ Every code change follows the same path, even for a solo maintainer — it keeps
 
 Never commit directly to `master`.
 
+### Housekeeping exemption
+
+A PR doesn't need an issue if it's a genuinely trivial, non-behavioral
+change:
+
+- it touches only files like `COLLABORATORS`/`CONTRIBUTORS`/`AUTHORS`/
+  `MAINTAINERS` (checked automatically), **or**
+- it's labeled `housekeeping` (typo fixes, status-table/version-floor
+  tweaks, and anything else too fuzzy to path-match — apply the label
+  yourself; it's a deliberate, visible override, not a silent skip)
+
+Everything else — however small — starts from an issue. Repos that have
+opted in enforce this mechanically via the `issue-required.yml` reusable
+workflow (see `.github/workflows/issue-required.yml` in this repo); a repo
+without that workflow wired in relies on this being followed by hand.
+
 ## Referencing files and docs
 
 When an issue or PR points at a source file or design doc, write it as a
