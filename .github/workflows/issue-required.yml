@@ -1,0 +1,66 @@
+name: Issue required
+
+# Reusable workflow -- called from each repo's own workflow via:
+#   jobs:
+#     check:
+#       uses: relations-foundation/.github/.github/workflows/issue-required.yml@main
+#
+# Mechanizes the "Start from an issue" rule in WORKFLOW.md's change loop.
+# A PR passes if any of:
+#   - its title/body references an issue (#12, owner/repo#12, or an issue URL)
+#   - it carries a "housekeeping" label
+#   - every changed file matches the housekeeping-exempt path allowlist
+# See relations-foundation/.github#2 for the design discussion.
+
+on:
+  workflow_call:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+      contents: read
+    steps:
+      - name: Require an issue reference or housekeeping exemption
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const text = `${pr.title}\n${pr.body || ""}`;
+
+            const hasIssueRef =
+              /(^|[\s(])([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)?#[0-9]+\b/.test(text) ||
+              /github\.com\/[^\/\s]+\/[^\/\s]+\/issues\/[0-9]+/.test(text);
+            if (hasIssueRef) {
+              console.log("Issue reference found in PR title/body -- OK.");
+              return;
+            }
+
+            const labels = (pr.labels || []).map((l) => l.name.toLowerCase());
+            if (labels.includes("housekeeping")) {
+              console.log("PR labeled 'housekeeping' -- exempt.");
+              return;
+            }
+
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            });
+            const exemptPathRe = /(^|\/)(COLLABORATORS|CONTRIBUTORS|AUTHORS|MAINTAINERS)(\.[A-Za-z0-9]+)?$/i;
+            const allExempt = files.length > 0 && files.every((f) => exemptPathRe.test(f.filename));
+            if (allExempt) {
+              console.log("Every changed file is in the housekeeping-exempt allowlist -- OK.");
+              return;
+            }
+
+            core.setFailed(
+              "No issue reference found in the PR title/body (e.g. 'Closes #12' or " +
+              "'relations-foundation/deb2lbf#15'), this PR isn't labeled 'housekeeping', " +
+              "and the changed files aren't all in the housekeeping-exempt allowlist " +
+              "(COLLABORATORS/CONTRIBUTORS/AUTHORS/MAINTAINERS). Open an issue first and " +
+              "reference it in the PR, or apply the 'housekeeping' label if this really is " +
+              "a trivial metadata-only change."
+            );
