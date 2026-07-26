@@ -47,9 +47,12 @@ change:
   yourself; it's a deliberate, visible override, not a silent skip)
 
 Everything else — however small — starts from an issue. Repos that have
-opted in enforce this mechanically via the `issue-required.yml` reusable
-workflow (see `.github/workflows/issue-required.yml` in this repo); a repo
-without that workflow wired in relies on this being followed by hand.
+opted in enforce this mechanically: copy `.github/workflows/issue-required.yml`
+from this repo into the target repo's own `.github/workflows/require-issue.yml`
+verbatim (cross-repo `workflow_call` reuse doesn't resolve reliably here, so
+this is a plain copy kept in sync by hand, same convention as `_template/` in
+the LBF R-package workspace); a repo without that workflow copied in relies on
+this being followed by hand.
 
 ## Referencing files and docs
 
