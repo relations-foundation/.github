@@ -1,9 +1,12 @@
-name: Issue required
+name: Require issue
 
-# Reusable workflow -- called from each repo's own workflow via:
-#   jobs:
-#     check:
-#       uses: relations-foundation/.github/.github/workflows/issue-required.yml@main
+# Canonical copy -- every relations-foundation repo that opts into the
+# issue-required rule copies this file verbatim to its own
+# .github/workflows/require-issue.yml (cross-repo `workflow_call` reuse was
+# tried first and hit an unresolved startup_failure in this environment; see
+# relations-foundation/.github#2). Keep copies in sync by hand when this
+# file changes -- same convention as _template/ in the LBF R-package
+# workspace.
 #
 # Mechanizes the "Start from an issue" rule in WORKFLOW.md's change loop.
 # A PR passes if any of:
@@ -13,7 +16,8 @@ name: Issue required
 # See relations-foundation/.github#2 for the design discussion.
 
 on:
-  workflow_call:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
 
 jobs:
   check:
