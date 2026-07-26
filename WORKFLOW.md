@@ -44,7 +44,13 @@ change:
   `MAINTAINERS` (checked automatically), **or**
 - it's labeled `housekeeping` (typo fixes, status-table/version-floor
   tweaks, and anything else too fuzzy to path-match — apply the label
-  yourself; it's a deliberate, visible override, not a silent skip)
+  yourself; it's a deliberate, visible override, not a silent skip), **or**
+- it's an identical, mechanical rollout of an already-reviewed
+  template/config file to additional repos (e.g. copying a canonical
+  workflow file to N repos one at a time) — the design decision was already
+  made and reviewed once; re-litigating it with a fresh issue per repo adds
+  ceremony without adding traceability. Still label each of these PRs
+  `housekeeping` so it's a visible, intentional call, not silently skipped
 
 Everything else — however small — starts from an issue. Repos that have
 opted in enforce this mechanically: copy `.github/workflows/issue-required.yml`
